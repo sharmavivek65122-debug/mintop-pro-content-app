@@ -1,0 +1,6 @@
+﻿@"
+# Node / Netlify functions
+node_modules/
+.netlify/
+.env
+.DS_Store

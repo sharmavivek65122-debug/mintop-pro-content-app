@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Mintop Pro+ Content Generator</title>
+  <style>
+    body { font-family: Arial; padding: 40px; max-width: 700px; margin: auto; }
+    textarea { width: 100%; height: 150px; }
+    button { padding: 10px 15px; margin-top: 10px; }
+    #output { margin-top: 20px; background: #f5f5f5; padding: 20px; }
+  </style>
+</head>
+<body>
+  <h1>Mintop Pro+ Content Generator</h1>
+
+  <label><b>Audience (hcp / consumer / sales):</b></label>
+  <input id="audience" type="text" style="width:100%"><br><br>
+
+  <label><b>Theme or Topic:</b></label>
+  <input id="theme" type="text" style="width:100%"><br><br>
+
+  <label><b>Extra Instructions:</b></label>
+  <textarea id="extra"></textarea><br><br>
+
+  <button onclick="generate()">Generate Content</button>
+
+  <div id="output"></div>
+
+<script>
+async function generate() {
+  const audience = document.getElementById("audience").value;
+  const theme = document.getElementById("theme").value;
+  const extra = document.getElementById("extra").value;
+
+  const prompt = `
+    Create Mintop Pro+ content for:
+    Audience: ${audience}
+    Theme: ${theme}
+    Instructions: ${extra}
+  `;
+
+  document.getElementById("output").innerHTML = "⏳ Generating...";
+
+  const response = await fetch("/.netlify/functions/generate", {
+    method: "POST",
+    body: JSON.stringify({ prompt })
+  });
+
+  const data = await response.json();
+  document.getElementById("output").innerHTML = "<pre>" + data.text + "</pre>";
+}
+</script>
+
+</body>
+</html>
